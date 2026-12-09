@@ -15,6 +15,11 @@ LINE = (
 
 
 def main() -> None:
+    assert LINE.strip(), "line must not be blank"
+    assert "\n" not in LINE, "line must be a single line"
+    assert len(LINE) <= 200, (
+        f"line is {len(LINE)} chars, over the 200-char limit"
+    )
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
